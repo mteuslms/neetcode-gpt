@@ -12,13 +12,13 @@ class Solution:
         # Pre-activation: z = dot(x, w) + b
         z = np.dot(x,w)+b
         if activation == "sigmoid":
-            output = 1/(1+np.exp(-z))
+            z = 1/(1+np.exp(-z))
         else:
             #relu
-            output = np.maximum(0,z)
+            z = np.maximum(0,z)
     
         # Sigmoid: σ(z) = 1 / (1 + exp(-z))
         # ReLU: max(0, z)
         # return round(your_answer, 5)
-        return round(output,5)
+        return round(z,5)
         pass
